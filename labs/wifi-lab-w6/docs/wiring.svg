@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 600" width="1160" height="600" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <title>ESP32-S3 新风 + 高压静电前置器 联动控制器 · 实际接线图</title>
+  <desc>低压区：ESP32-S3 的 GPIO12、GPIO13 分别驱动两个光耦隔离继电器模块的 IN 端，3V3 与 GND 为继电器线圈侧供电并与 ESP32 共地，GPIO0 为板载急停键，GPIO48 为状态灯。高压区：两个继电器的 COM/NO 触点分别接入霍尼韦尔 FC400B 高压静电前置器与曼瑞德 NET.150 新风机。两侧之间为光耦隔离间隙，线圈侧与触点侧绝不共地。</desc>
+
+  <defs>
+    <marker id="ar-gray" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+      <path d="M0,0 L9,4.5 L0,9 z" fill="#57606a"/>
+    </marker>
+    <marker id="ar-blue" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+      <path d="M0,0 L9,4.5 L0,9 z" fill="#0969da"/>
+    </marker>
+    <marker id="ar-amber" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+      <path d="M0,0 L9,4.5 L0,9 z" fill="#9a6700"/>
+    </marker>
+    <marker id="ar-red" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+      <path d="M0,0 L9,4.5 L0,9 z" fill="#cf222e"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1160" height="600" fill="#ffffff"/>
+
+  <text x="30" y="34" font-size="19" font-weight="600" fill="#1f2328">ESP32-S3 新风 + 高压静电前置器 联动控制器 · 实际接线图</text>
+  <text x="30" y="55" font-size="12.5" fill="#57606a">对应实验 labs/wifi-lab-w6　·　继电器为 5V 光耦隔离款　·　时序：开机 静电→3s→风机　关机 停风机→10s→断静电</text>
+
+  <rect x="20" y="72" width="700" height="510" rx="14" fill="#f6f8fa" stroke="#d0d7de" stroke-dasharray="7 6"/>
+  <text x="38" y="98" font-size="13" fill="#57606a">低压区（SELV）· ESP32 与继电器线圈侧</text>
+
+  <rect x="744" y="72" width="396" height="510" rx="14" fill="#fff8f8" stroke="#cf222e" stroke-dasharray="7 6"/>
+  <text x="762" y="98" font-size="13" fill="#cf222e">高压区（220V）· 必须装在绝缘电气盒内</text>
+
+  <rect x="52" y="128" width="252" height="420" rx="12" fill="#ffffff" stroke="#0969da" stroke-width="1.5"/>
+  <text x="72" y="156" font-size="15" font-weight="600" fill="#1f2328">ESP32-S3-DevKitC-1</text>
+  <text x="72" y="176" font-size="12" fill="#57606a">N16R8 · 16MB Flash + 8MB PSRAM</text>
+
+  <circle cx="76" cy="216" r="4" fill="#0969da"/>
+  <text x="90" y="220" font-size="12.5" fill="#1f2328">GPIO 12</text>
+  <text x="90" y="236" font-size="11.5" fill="#57606a">继电器 1 IN（静电前置器）</text>
+
+  <circle cx="76" cy="268" r="4" fill="#0969da"/>
+  <text x="90" y="272" font-size="12.5" fill="#1f2328">GPIO 13</text>
+  <text x="90" y="288" font-size="11.5" fill="#57606a">继电器 2 IN（新风机）</text>
+
+  <circle cx="76" cy="320" r="4" fill="#8250df"/>
+  <text x="90" y="324" font-size="12.5" fill="#1f2328">GPIO 0</text>
+  <text x="90" y="340" font-size="11.5" fill="#57606a">板载 BOOT 键（短按 = 立即全关）</text>
+
+  <circle cx="76" cy="372" r="4" fill="#8250df"/>
+  <text x="90" y="376" font-size="12.5" fill="#1f2328">GPIO 48</text>
+  <text x="90" y="392" font-size="11.5" fill="#57606a">板载状态 LED（常亮=运行 / 快闪=过渡）</text>
+
+  <circle cx="76" cy="424" r="4" fill="#9a6700"/>
+  <text x="90" y="428" font-size="12.5" fill="#1f2328">3V3</text>
+  <text x="90" y="444" font-size="11.5" fill="#57606a">继电器 VCC（建议独立 5V ≥ 1A）</text>
+
+  <circle cx="76" cy="476" r="4" fill="#57606a"/>
+  <text x="90" y="480" font-size="12.5" fill="#1f2328">GND</text>
+  <text x="90" y="496" font-size="11.5" fill="#57606a">与继电器线圈侧共地</text>
+
+  <rect x="360" y="150" width="212" height="160" rx="11" fill="#ffffff" stroke="#9a6700" stroke-width="1.5"/>
+  <text x="378" y="176" font-size="13.5" font-weight="600" fill="#1f2328">继电器模块 1（5V 光耦）</text>
+  <text x="378" y="196" font-size="11.5" fill="#57606a">静电前置器 · SRD-05VDC-SL-C 同款</text>
+  <rect x="378" y="210" width="176" height="26" rx="6" fill="#f6f8fa"/>
+  <text x="390" y="228" font-size="12" fill="#1f2328">IN ← GPIO 12</text>
+  <rect x="378" y="242" width="176" height="26" rx="6" fill="#f6f8fa"/>
+  <text x="390" y="260" font-size="12" fill="#1f2328">VCC ← 5V　GND ← GND</text>
+  <text x="378" y="290" font-size="11" fill="#57606a">触点侧接 220V，线圈侧只接低压</text>
+
+  <rect x="360" y="340" width="212" height="160" rx="11" fill="#ffffff" stroke="#9a6700" stroke-width="1.5"/>
+  <text x="378" y="366" font-size="13.5" font-weight="600" fill="#1f2328">继电器模块 2（5V 光耦）</text>
+  <text x="378" y="386" font-size="11.5" fill="#57606a">新风机 · SRD-05VDC-SL-C 同款</text>
+  <rect x="378" y="400" width="176" height="26" rx="6" fill="#f6f8fa"/>
+  <text x="390" y="418" font-size="12" fill="#1f2328">IN ← GPIO 13</text>
+  <rect x="378" y="432" width="176" height="26" rx="6" fill="#f6f8fa"/>
+  <text x="390" y="450" font-size="12" fill="#1f2328">VCC ← 5V　GND ← GND</text>
+  <text x="378" y="480" font-size="11" fill="#57606a">触点侧接 220V，线圈侧只接低压</text>
+
+  <rect x="766" y="150" width="356" height="140" rx="12" fill="#ffffff" stroke="#cf222e" stroke-width="1.5"/>
+  <text x="786" y="178" font-size="14" font-weight="600" fill="#1f2328">高压静电前置器</text>
+  <text x="786" y="199" font-size="12" fill="#57606a">霍尼韦尔 FC400B（带尘气流经前置器）</text>
+  <text x="786" y="222" font-size="12" fill="#cf222e">220V · 运行时产生臭氧，建议配活性炭滤网</text>
+  <text x="786" y="245" font-size="12" fill="#9a6700">接法：ON-OFF 端子 或 电源线（切火线）</text>
+  <text x="786" y="268" font-size="12" fill="#57606a">建议：支路熔断器 + 触点 RC 吸收 + MOV</text>
+
+  <rect x="766" y="340" width="356" height="140" rx="12" fill="#ffffff" stroke="#cf222e" stroke-width="1.5"/>
+  <text x="786" y="368" font-size="14" font-weight="600" fill="#1f2328">新风机</text>
+  <text x="786" y="389" font-size="12" fill="#57606a">曼瑞德 NET.150（配 E51.33B 控制器）</text>
+  <text x="786" y="412" font-size="12" fill="#cf222e">220V · 控制线性质必须用万用表实测</text>
+  <text x="786" y="435" font-size="12" fill="#9a6700">接法：并联面板开关 或 电源线（切火线）</text>
+  <text x="786" y="458" font-size="12" fill="#57606a">建议：支路熔断器 + 触点 RC 吸收 + MOV</text>
+
+  <g fill="none" stroke="#0969da" stroke-width="2" marker-end="url(#ar-blue)">
+    <path d="M304,216 L360,216"/>
+    <path d="M304,268 L360,268 L360,406 L360,413"/>
+  </g>
+  <g fill="none" stroke="#9a6700" stroke-width="1.5" stroke-dasharray="6 5" marker-end="url(#ar-amber)">
+    <path d="M304,424 L332,424 L332,232 L360,232"/>
+    <path d="M304,476 L332,476 L332,456 L360,456"/>
+  </g>
+  <g fill="none" stroke="#cf222e" stroke-width="2.2" marker-end="url(#ar-red)">
+    <path d="M572,206 L622,206 L622,120 L760,120 L760,178"/>
+    <path d="M572,246 L632,246 L632,150 L700,150"/>
+    <path d="M572,396 L622,396 L622,310 L760,310 L760,368"/>
+    <path d="M572,436 L632,436 L632,340 L700,340"/>
+  </g>
+
+  <text x="628" y="112" font-size="11.5" fill="#cf222e">COM</text>
+  <text x="628" y="142" font-size="11.5" fill="#cf222e">NO（常开）</text>
+  <text x="628" y="302" font-size="11.5" fill="#cf222e">COM</text>
+  <text x="628" y="332" font-size="11.5" fill="#cf222e">NO（常开）</text>
+  <text x="640" y="416" font-size="11" fill="#57606a">继电器触点</text>
+  <text x="640" y="432" font-size="11" fill="#57606a">（切火线，N 直通）</text>
+
+  <line x1="722" y1="120" x2="722" y2="546" stroke="#cf222e" stroke-width="1" stroke-dasharray="4 5"/>
+  <text x="700" y="562" font-size="11.5" fill="#cf222e">光耦隔离间隙</text>
+  <text x="640" y="562" font-size="11.5" fill="#57606a">线圈侧与触点侧绝不共地</text>
+
+  <text x="30" y="588" font-size="11.5" fill="#57606a">保护器件建议：220V 入口 RCBO/漏保 + 隔离开关 · 每个设备支路熔断器 · 触点并 RC 吸收(0.1µF/400V + 100Ω) 与 MOV(14D471K) · 继电器线圈并续流二极管 · 独立 5V 供电给继电器</text>
+</svg>

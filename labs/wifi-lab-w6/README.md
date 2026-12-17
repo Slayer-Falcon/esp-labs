@@ -36,6 +36,10 @@ uv run pio run -d labs/wifi-lab-w6 -e wifi-lab-w6 -t upload -t monitor  # flash 
 > ⚠️ One of the two appliances runs on mains. Read the safety notes at the bottom before you wire
 > anything, and do every mains-side connection **with the power off**.
 
+**Full diagram:** [`docs/wiring.svg`](docs/wiring.svg) — the low-voltage side and the mains side
+drawn separately, with the opto-isolation gap marked.
+**Risk assessment and the protection hardware to buy:** [`docs/06-risk-and-protection.md`](docs/06-risk-and-protection.md).
+
 ```
 ESP32-S3 (N16R8)                 Relay module 1 (5 V, opto-isolated)   Relay module 2 (5 V, opto-isolated)
 ─────────────────────            ────────────────────────────────    ────────────────────────────────
@@ -59,6 +63,24 @@ GND      ────────────────────▶ GND    
 
 Relay side, per channel: the mains device goes across `COM` and `NO`. `NO` (normally open) means the
 contact is open until the ESP32 asks for power — the same "off by default" rule as the board itself.
+
+### Protection the board cannot do for you
+
+The firmware fails safe (off on power-up, cuts both outputs if it stalls). The **mains** side needs
+hardware of its own — the full reasoning and the shopping list are in
+[`docs/06-risk-and-protection.md`](docs/06-risk-and-protection.md). The short version:
+
+- **Must have:** an RCBO (or MCB + RCD) at the mains inlet, a lockable 2-pole isolator switch, and a
+  fuse per appliance branch. The isolator is the only way to stop a welded relay contact.
+- **Must have:** an RC snubber (0.1 µF / 400 V + 100 Ω) across each `COM`–`NO` pair — it kills the
+  arc and the contact noise. Do **not** put a bare capacitor across the contact.
+- **Must have:** a **separate 5 V supply (≥ 1 A)** for the two relay coils; the ESP32's 3V3 rail
+  cannot carry them, and a brown-out there resets the board with its outputs in an unknown state.
+- **Should have:** a MOV (14D431K / 14D471K) across each contact, a 470 µF + 0.1 µF bulk/decoupling
+  pair at the 5 V rail, a 1 kΩ series resistor and an ESD TVS on each GPIO, and an **isolated USB**
+  adapter when the board is plugged into a mains-powered setup.
+- **Should have:** a ZMPT101B voltage sensor, so the board refuses to start on under-voltage and
+  cuts both outputs on over-voltage.
 
 ## The sequence in the log
 
