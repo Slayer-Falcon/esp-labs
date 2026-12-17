@@ -9,6 +9,11 @@ Wi-Fi can switch a ventilation fan and an electrostatic pre-filter as one unit �
 that keeps the dust path safe. The phone page shows both appliances live; the board keeps the
 timing even if the phone disappears.
 
+> **Full scheme (single entry point):**
+> [`Slayer-Falcon/Test` → `esp32-air-control/docs/00-方案总览.md`](https://github.com/Slayer-Falcon/Test/blob/main/esp32-air-control/docs/00-方案总览.md)
+> — architecture, BOM, wiring, timing, safety, validation steps and build commands in one document.
+> The authoritative source lives there; this lab is the same firmware registered in the course.
+
 ```sh
 uv run pio run -d labs/wifi-lab-w6 -e wifi-lab-w6                       # compile
 uv run pio run -d labs/wifi-lab-w6 -e wifi-lab-w6 -t upload -t monitor  # flash + watch
