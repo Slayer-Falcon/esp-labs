@@ -159,6 +159,21 @@
             "apps/ai-gateway"
           ],
           "hostTests": []
+        },
+        {
+          "id": "wifi-lab-w6",
+          "title": "W6 Appliance switch",
+          "path": "labs/wifi-lab-w6",
+          "buildable": true,
+          "envs": [
+            {
+              "name": "wifi-lab-w6",
+              "about": "W6 Appliance switch: one ESP32-S3 drives two opto-isolated relays so a phone switches a ventilation fan and an electrostatic pre-filter as one unit, in the order that keeps the dust path safe."
+            }
+          ],
+          "kit": [],
+          "apps": [],
+          "hostTests": []
         }
       ]
     },

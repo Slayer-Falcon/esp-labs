@@ -61,7 +61,7 @@ flowchart LR
     L3["03 · Display"] --> L3b["03b · Showcase<br/>v1 BOOT · v2 push button"]
   end
   subgraph WiFi["Wi-Fi"]
-    W1["W1 · Scan & join"] --> W2["W2 · Phone control"] --> W3["W3 · Internet & Diary"]
+    W1["W1 · Scan & join"] --> W2["W2 · Phone control"] --> W3["W3 · Internet & Diary"] --> W6["W6 · Appliance switch"]
   end
   subgraph RFID["RFID & NFC"]
     R1["R1 · Wire & talk"] --> R2["R2 · Wake a card"] --> R3["R3 · Who's there"] --> R4["R4 · Inside the card"] --> R5["R5 · Write & count"] --> R6["R6 · Edge lab"]
@@ -92,6 +92,7 @@ flowchart LR
 | Wi-Fi           | W1    | Scan & join           | `wifi-lab-w1`          | built    | station mode, channels, RSSI in dBm, security types, NVS, NTP, mDNS                  |
 | Wi-Fi           | W2    | Phone control         | `wifi-lab-w2(-remote)` | on board | REST, WebSocket, captive portal, OTA, relay through a tunnel                         |
 | Wi-Fi           | W3    | Internet & AI         | `wifi-lab-w3`          | built    | HTTPS, JSON filters, worker tasks, AI function calling via LiteLLM                   |
+| Wi-Fi           | W6    | Appliance switch      | `wifi-lab-w6`          | built    | relay driving, opto-isolated switching, safe start/stop ordering, failsafe timeout |
 | RFID & NFC      | R1–R8 | RFID labs             | `rfid-lab-r1` … `r8`   | R1 works | SPI registers, ISO 14443-A, anticollision, MIFARE memory, value blocks, edge testing |
 | Sensors         |       |                       |                        | planned  | I2C sensors (BME280), data over Wi-Fi                                                |
 | Bluetooth LE    | B1–B8 | Bluetooth labs        | `ble-lab-b1` … `b8`    | built    | advertising, GATT, pairing & bonds, Web Bluetooth, HID, BLE-MIDI, the central role   |
@@ -255,6 +256,42 @@ sequenceDiagram
   G-->>W: OpenAI-style answer: arguments {title, lines, color, scene}
   W-->>L: answer: draw it, light the LED
 ```
+
+### Lab W6: Appliance switch
+
+`uv run pio run -d labs/wifi-lab-w6 -e wifi-lab-w6 -t upload` · code in [`labs/wifi-lab-w6/src`](../labs/wifi-lab-w6/src/main.cpp). Two opto-isolated relay modules, a mains fan and an electrostatic pre-filter. The phone page has one button for both.
+
+The board keeps the order, not the phone. Start: pre-filter on, wait 3 s for the high voltage, then the fan. Stop: fan off, pre-filter keeps running 10 s to pull the last dust through, then the high voltage is cut. The relays never energise on power-up, and if the program stalls for 30 s the board cuts both outputs.
+
+| ESP32-S3 | → | Relay module | → | Mains side |
+|---|---|---|---|---|
+| GPIO 12 | → | relay 1 `IN` | → | electrostatic pre-filter |
+| GPIO 13 | → | relay 2 `IN` | → | ventilation fan |
+| GPIO 0 | ← | on-board BOOT button | | short press = stop everything |
+| 3V3 / GND | → | relay `VCC` / `GND` | | GND shared with the ESP32 |
+| | | `COM` / `NO` | → | the appliance, across COM and NO |
+
+```mermaid
+sequenceDiagram
+  participant P as Phone page
+  participant B as ESP32-S3
+  participant R as Relay module
+  participant A as Appliances
+  P->>B: POST /api/toggle
+  B->>R: relay 1 ON (pre-filter)
+  Note over B: 3 s — high voltage builds
+  B->>R: relay 2 ON (fan)
+  Note over B: 2 s — fan settles
+  P->>B: POST /api/toggle
+  B->>R: relay 2 OFF (fan stops)
+  Note over B: 10 s — filter keeps pulling dust
+  B->>R: relay 1 OFF (high voltage cut)
+  Note over B: 2 s — voltage bleed
+```
+
+**Serial:** `on`, `off`, `stop`, `status`, `wifi`, `help`.
+
+⚠️ One appliance runs on mains. Wire with the power off, use opto-isolated relay modules only, keep the coil side and the contact side apart (never join those grounds), put the mains side in an insulated box, and check for an RCD. Before the first power-on, measure between the ESP32's GND and the mains live wire: it must read more than 1 MΩ. The pre-filter makes ozone while it runs — give it a carbon filter.
 
 ## RFID track
 
